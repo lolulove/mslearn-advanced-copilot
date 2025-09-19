@@ -5,12 +5,18 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 
+
 current_dir = dirname(abspath(__file__))
 wellknown_path = join(current_dir, ".well-known")
 historical_data = join(current_dir, "weather.json")
 
 app = FastAPI()
 app.mount("/.well-known", StaticFiles(directory=wellknown_path), name="static")
+
+# Create a new route that exposes the cities of a country:
+@app.get('/countries/{country}/cities')
+def cities(country: str):
+    return list(data[country].keys())
 
 
 # load historical json data and serialize it:
