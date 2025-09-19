@@ -59,6 +59,61 @@ Finally, verify the new endpoint is working by trying it out by going to the `/d
 
 🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
 
+## 🚀 Getting Started
+
+Follow these steps to set up and run the project locally:
+
+### 1. Clone the repository
+
+```sh
+git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+cd mslearn-advanced-copilot
+```
+
+### 2. Build and start the development container
+
+If you are using [GitHub Codespaces](https://github.com/features/codespaces) or [Visual Studio Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers), open the project in your Codespace or Dev Container. The environment will be set up automatically.
+
+Alternatively, you can build and run the Docker container manually:
+
+```sh
+docker build -t travel-weather-api .
+docker run -p 8000:8000 travel-weather-api
+```
+
+### 3. Install dependencies (if running locally without Docker)
+
+Make sure you have Python 3.10+ installed.
+
+```sh
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```sh
+uvicorn main:app --reload
+```
+
+The API will be available at [http://localhost:8000](http://localhost:8000).
+
+### 5. Explore the API documentation
+
+Visit [http://localhost:8000/docs](http://localhost:8000/docs) for the interactive Swagger UI.
+
+### 6. Run tests
+
+To run the test suite:
+
+```sh
+pytest
+```
+
+---
+
+For more details, see the [CONTRIBUTING.md](CONTRIBUTING.md) file.
 
 
 # Legal Notices
